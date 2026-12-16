@@ -18,7 +18,9 @@ J'ai voulu voir jusqu'où je pouvais aller en construisant moi-même l'ensemble 
 Une commande passe d'un écran à l'autre sans ressaisie, via un serveur Node.js et Socket.IO.
 
 ![Parcours complet d'une commande de la borne tactile au tableau de retrait en 45 secondes](docs/demo/menso-parcours.gif)
-*Le parcours complet, de la borne au retrait et aux écrans menus 4K, en 45 secondes (données fictives Slice Up). [Voir la version MP4 en 1080p](docs/demo/menso-parcours.mp4).*
+*Le parcours complet, de la borne au retrait et aux écrans menus 4K, en 45 secondes (données fictives Slice Up).*
+
+[Voir la vidéo du parcours](docs/demo/menso-parcours.mp4)
 
 ### 1. Prise de commande et encaissement en caisse POS
 
