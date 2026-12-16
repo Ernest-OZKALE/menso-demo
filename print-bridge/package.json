@@ -1,0 +1,11 @@
+{
+  "name": "menso-print-bridge",
+  "version": "4.0.0",
+  "description": "Pont d'impression thermique silencieux 80mm ESC/POS (TCP Réseau & USB) pour Menso",
+  "main": "bridge.js",
+  "scripts": {
+    "start": "node bridge.js"
+  },
+  "keywords": ["escpos", "thermal", "printer", "80mm", "menso"],
+  "license": "MIT"
+}
