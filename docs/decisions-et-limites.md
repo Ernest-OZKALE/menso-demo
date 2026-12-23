@@ -34,7 +34,7 @@ Ce document explique les choix structurants pris pendant le développement de Me
    - **État actuel** : pont d'impression ESC/POS local et écrans web responsives.
    - **Exigence production** : logistique bornes/imprimantes/TPE, astreinte soir & week-end pendant les services, remplacement matériel J+1.
 4. **Identité de marque**
-   - **État actuel** : noms historiques *Menso* et *NodeCore* conservés uniquement à titre de trace du prototype.
-   - **Exigence production** : renommage complet après recherche d'antériorité INPI/EUIPO en raison des homonymes existants.
+   - **État actuel** : le projet porte le nom *Menso* depuis le 23 décembre 2026 ; le domaine historique odecore.dev\ reste utilisé pour les adresses de démonstration existantes.
+   - **Exigence production** : recherche d'antériorité INPI/EUIPO sur le nom Menso avant tout usage commercial.
 5. **Acquisition & viabilité économique**
    - L'étude de marché a confirmé que la quasi-totalité des briques existe déjà chez des acteurs spécialisés et certifiés. Le projet est donc figé comme preuve technique et produit de qualité, sans recherche de clients.
