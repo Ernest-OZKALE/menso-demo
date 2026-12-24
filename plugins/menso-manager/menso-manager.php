@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Menso — Suite Restaurant Tout-en-Un
- * Plugin URI:  https://pizza.nodecore.dev/
+ * Plugin URI:  https://pizza.menso.example/
  * Description: Pilotez votre restaurant sans commission depuis WordPress : commande en ligne, borne tactile, caisse POS, écran cuisine KDS, TV 4K, studio menu papier A4, SEO local, optimisation auto des photos et formation équipe.
  * Version:     1.0.0
  * Author:      Ernest OZKALE
@@ -33,12 +33,12 @@ function menso_clean_plugin_row_meta( $links, $file ) {
         if ( false !== strpos( $link, 'tab=plugin-information' ) ) {
             continue;
         }
-        if ( false !== strpos( $link, 'pizza.nodecore.dev' ) ) {
+        if ( false !== strpos( $link, 'pizza.menso.example' ) ) {
             continue;
         }
         $cleaned[] = $link;
     }
-    $cleaned[] = '<a href="https://pizza.nodecore.dev/" target="_blank" rel="noopener">Aller sur le site</a>';
+    $cleaned[] = '<a href="https://pizza.menso.example/" target="_blank" rel="noopener">Aller sur le site</a>';
     return $cleaned;
 }
 
@@ -553,7 +553,7 @@ function menso_render_admin_page() {
                 'label'    => 'Créer mon menu papier (PDF)',
                 'note'     => 'Studio 14 designs A4, set de table & flyer',
                 'desc'     => 'Créez et imprimez votre carte papier A4, set de table ou flyer A5 parmi 14 designs.',
-                'url'      => rtrim( $node_url ?: 'https://pizza.nodecore.dev', '/' ) . '/opening-checklist.html?tab=menu-print&tenant=' . rawurlencode( $ph_active_tenant ) . '&return_url=' . rawurlencode( admin_url( 'admin.php?page=menso' ) ),
+                'url'      => rtrim( $node_url ?: 'https://pizza.menso.example', '/' ) . '/opening-checklist.html?tab=menu-print&tenant=' . rawurlencode( $ph_active_tenant ) . '&return_url=' . rawurlencode( admin_url( 'admin.php?page=menso' ) ),
                 'target'   => '_blank',
                 'kw'       => 'menu papier a4 flyer set table imprimer pdf canva design carte',
                 'primary'  => true,
@@ -997,7 +997,7 @@ function menso_render_admin_page() {
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                     <div class="ph-quick-bar" aria-label="Accès rapides">
                         <a href="<?php echo esc_url( admin_url( 'admin.php?page=menso&tab=menu_editor' ) ); ?>" class="ph-quick-pill">Ma Carte</a>
-                        <a href="<?php echo esc_url( rtrim( $node_url ?: 'https://pizza.nodecore.dev', '/' ) . '/opening-checklist.html?tab=menu-print&tenant=' . rawurlencode( $ph_active_tenant ) . '&return_url=' . rawurlencode( admin_url( 'admin.php?page=menso' ) ) ); ?>" target="_blank" rel="noopener" class="ph-quick-pill">Menu Papier A4</a>
+                        <a href="<?php echo esc_url( rtrim( $node_url ?: 'https://pizza.menso.example', '/' ) . '/opening-checklist.html?tab=menu-print&tenant=' . rawurlencode( $ph_active_tenant ) . '&return_url=' . rawurlencode( admin_url( 'admin.php?page=menso' ) ) ); ?>" target="_blank" rel="noopener" class="ph-quick-pill">Menu Papier A4</a>
                         <a href="<?php echo esc_url( admin_url( 'admin.php?page=menso&tab=mode86' ) ); ?>" class="ph-quick-pill">Ruptures</a>
                         <a href="<?php echo esc_url( admin_url( 'admin.php?page=menso&tab=apps' ) ); ?>" class="ph-quick-pill">Mes Écrans</a>
                         <a href="<?php echo esc_url( admin_url( 'admin.php?page=menso&tab=control&subtab=kiosk' ) ); ?>" class="ph-quick-pill is-accent">Studio Borne</a>
@@ -1467,7 +1467,7 @@ function menso_render_admin_page() {
             } elseif ( 'recommended_plugins' === $active_tab ) {
                 menso_render_recommended_plugins_tab( $ajax_nonce );
             } elseif ( 'training' === $active_tab ) {
-                $form_base = rtrim( $node_url ?: 'https://pizza.nodecore.dev', '/' ) . '/formation.html?tenant=' . rawurlencode( $ph_active_tenant ) . '&return_url=' . rawurlencode( admin_url( 'admin.php?page=menso&tab=training' ) );
+                $form_base = rtrim( $node_url ?: 'https://pizza.menso.example', '/' ) . '/formation.html?tenant=' . rawurlencode( $ph_active_tenant ) . '&return_url=' . rawurlencode( admin_url( 'admin.php?page=menso&tab=training' ) );
                 $form_qr   = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data=' . rawurlencode( $form_base );
                 $tracks    = array(
                     array( 'id' => 'pos', 'title' => 'Caisse POS de A à Z', 'desc' => 'Ouverture, prise de commande, Borne à encaisser, paiements mixtes, avoirs clients, annulation NF525 et clôture Z.', 'count' => '6 leçons + Quiz' ),

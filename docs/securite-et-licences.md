@@ -1,6 +1,6 @@
 # Sécurité applicative et licences — Menso (Démonstration)
 
-Ce document résume les mesures de sécurité déjà implémentées et vérifiées par tests automatisés dans cet export, les limites acceptées dans le cadre d'une démonstration portfolio (Scénario C), et le cadre juridique/licences.
+Ce document résume les mesures de sécurité déjà implémentées et vérifiées par tests automatisés dans cet export, les limites acceptées dans le cadre d'une démonstration portfolio, et le cadre juridique/licences.
 
 > **Avertissement important** : ce dépôt est un **projet personnel de démonstration**. Il n'est pas certifié NF525, ne doit pas être déployé tel quel comme caisse fiscale commerciale en production, et les paiements/e-mails réels sont désactivés par défaut.
 
@@ -36,7 +36,7 @@ Commande : `npm test` — **46/46 tests passants** (dont les suites `tests/secur
 
 ## 2. Limites connues et risques acceptés (périmètre démonstration)
 
-Les points suivants sont volontairement exclus du périmètre Scénario C et devront être traités si le projet était un jour industrialisé :
+Les points suivants sont volontairement exclus du périmètre de cette démonstration et devront être traités si le projet était un jour industrialisé :
 1. **Non certifié NF525** : bien que le journal des clôtures utilise un chaînage SHA-256 et un export au format FEC 18 colonnes, aucune certification officielle ni attestation fiscale commerciale n'a été passée.
 2. **Paiements non configurés en production** : Stripe et les passerelles TPE fonctionnent uniquement en simulation / mode test ou restent désactivés.
 3. **Hébergement & haute disponibilité** : la base SQLite WAL convient à une démonstration locale ou mono-instance, pas à un déploiement multi-régions haute disponibilité sans réplication dédiée.
@@ -57,4 +57,3 @@ Les points suivants sont volontairement exclus du périmètre Scénario C et dev
 
 ### Homonymes (aucune affiliation)
 - **Menso** : le nom existe déjà pour un thème WordPress tiers ainsi qu'une marque déposée au Royaume-Uni dans la restauration. Ce dépôt est un projet personnel de démonstration sans aucun lien commercial avec ces entités.
-- **NodeCore** : nom déjà utilisé par un projet open source actif (dRPC). Aucun lien avec ce projet.

@@ -70,12 +70,12 @@ function registerHubCockpitRoutes(app, deps) {
     ];
 
     const cloudflareBlueprint = [
-      { subdomain: 'menso.nodecore.dev', role: 'Landing SaaS principale', service: 'http://127.0.0.1:3000', tunnel: 'menso-tunnel', status: 'Actif' },
-      { subdomain: 'cockpit.nodecore.dev', role: 'Grand Cockpit & Super-Admin', service: 'http://127.0.0.1:3000', tunnel: 'menso-tunnel', status: 'Actif' },
-      { subdomain: 'partenaires.nodecore.dev', role: 'Dashboard Admin Revendeurs', service: 'http://127.0.0.1:3000', tunnel: 'menso-tunnel', status: 'Actif' },
-      { subdomain: 'guides-pizza.nodecore.dev', role: 'Guides Restaurateur & Revendeur', service: 'http://127.0.0.1:3000', tunnel: 'menso-tunnel', status: 'Actif' },
-      { subdomain: 'demo-pizzeria.nodecore.dev', role: 'Démo Pizzeria (Slice Up)', service: 'Coolify / Traefik (WP #1)', tunnel: 'HomeLab', status: 'Actif' },
-      { subdomain: 'demo-burger.nodecore.dev', role: 'Démo Burger (Burger Test)', service: 'Coolify / Traefik (WP #2)', tunnel: 'HomeLab', status: 'Actif' }
+      { subdomain: 'app.menso.example', role: 'Landing SaaS principale', service: 'http://127.0.0.1:3000', tunnel: 'menso-tunnel', status: 'Actif' },
+      { subdomain: 'cockpit.menso.example', role: 'Grand Cockpit & Super-Admin', service: 'http://127.0.0.1:3000', tunnel: 'menso-tunnel', status: 'Actif' },
+      { subdomain: 'partenaires.menso.example', role: 'Dashboard Admin Revendeurs', service: 'http://127.0.0.1:3000', tunnel: 'menso-tunnel', status: 'Actif' },
+      { subdomain: 'guides-pizza.menso.example', role: 'Guides Restaurateur & Revendeur', service: 'http://127.0.0.1:3000', tunnel: 'menso-tunnel', status: 'Actif' },
+      { subdomain: 'demo-pizzeria.menso.example', role: 'Démo Pizzeria (Slice Up)', service: 'WordPress de démonstration 1', tunnel: 'demo-tunnel', status: 'Actif' },
+      { subdomain: 'demo-burger.menso.example', role: 'Démo Burger (Burger Test)', service: 'WordPress de démonstration 2', tunnel: 'demo-tunnel', status: 'Actif' }
     ];
 
     res.json({
@@ -158,9 +158,9 @@ function registerHubCockpitRoutes(app, deps) {
     const isAllowedLocalWp = (host === '127.0.0.1' || host === 'localhost')
       && /^http:$/i.test(parsed.protocol)
       && ['', '80', '8080', '8085', '8086'].includes(portStr);
-    const allowed = host === 'nodecore.dev' || host.endsWith('.nodecore.dev') || isAllowedLocalWp;
+    const allowed = host === 'menso.example' || host.endsWith('.menso.example') || isAllowedLocalWp;
     if (!allowed) {
-      return res.status(403).json({ error: 'Ping limité aux domaines du projet (*.nodecore.dev).' });
+      return res.status(403).json({ error: 'Ping limité aux domaines du projet (*.menso.example).' });
     }
     const t0 = Date.now();
     try {

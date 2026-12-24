@@ -30,7 +30,7 @@ test('Chantier 6 — Modular routes/ register all expected SaaS, Reseller, Cockp
     requireAdminSecret: noop,
     requireTenantOperator: fakeMw,
     ensureSqliteBoot: noop,
-    getPublicBaseUrl: () => 'https://menso.nodecore.dev',
+    getPublicBaseUrl: () => 'https://app.menso.example',
     readTenants: () => [],
     writeTenants: noop,
     normalizeTenantRecord: (t) => t,

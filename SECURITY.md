@@ -2,7 +2,7 @@
 
 ## Statut du projet
 
-Ce dépôt est un **projet personnel de démonstration et de portfolio** (Scénario C).
+Ce dépôt est un **projet personnel de démonstration et de portfolio**.
 - Il n'est **pas certifié NF525** et ne constitue pas une caisse fiscale agréée.
 - Les paiements réels et envois d'e-mails sont **désactivés par défaut** dans `.env.example`.
 - Il ne doit **pas être utilisé en production commerciale** sans audit de sécurité indépendant, durcissement complet d'infrastructure et mise en conformité légale/fiscale.

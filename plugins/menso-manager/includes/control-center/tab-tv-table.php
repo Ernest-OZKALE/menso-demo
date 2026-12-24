@@ -5,7 +5,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
-$tv_url = rtrim( (string) ( $ph_hw_opts['node_endpoint'] ?? 'https://pizza.nodecore.dev' ), '/' ) . '/tv-menu.html?tenant=' . rawurlencode( $ph_tid );
+$tv_url = rtrim( (string) ( $ph_hw_opts['node_endpoint'] ?? 'https://pizza.menso.example' ), '/' ) . '/tv-menu.html?tenant=' . rawurlencode( $ph_tid );
 ?>
 <section class="ph-cc-pane <?php echo 'tv_table' === $active_sub ? 'is-active' : ''; ?>" data-cc-pane="tv_table">
     <div class="ph-cc-block">
@@ -51,7 +51,7 @@ $tv_url = rtrim( (string) ( $ph_hw_opts['node_endpoint'] ?? 'https://pizza.nodec
         </div>
 
         <?php
-        $app_base_url = rtrim( (string) ( $ph_hw_opts['node_endpoint'] ?? 'https://pizza.nodecore.dev' ), '/' ) . '/app.html?tenant=' . rawurlencode( $ph_tid );
+        $app_base_url = rtrim( (string) ( $ph_hw_opts['node_endpoint'] ?? 'https://pizza.menso.example' ), '/' ) . '/app.html?tenant=' . rawurlencode( $ph_tid );
         $brand_opts   = get_option( 'menso_branding', array() );
         $brand_title  = ! empty( $brand_opts['name'] ) ? (string) $brand_opts['name'] : get_bloginfo( 'name' );
         ?>

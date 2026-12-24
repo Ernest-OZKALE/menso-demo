@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $hw_k         = get_option( 'menso_hardware', array() );
-$node_k_url   = rtrim( (string) ( $hw_k['node_endpoint'] ?? 'https://pizza.nodecore.dev' ), '/' ) ?: 'https://pizza.nodecore.dev';
+$node_k_url   = rtrim( (string) ( $hw_k['node_endpoint'] ?? 'https://pizza.menso.example' ), '/' ) ?: 'https://pizza.menso.example';
 $tenant_k_id  = sanitize_key( $hw_k['tenant_id'] ?? 'default' ) ?: 'default';
 $kiosk_prev_u = $node_k_url . '/kiosk.html?tenant=' . rawurlencode( $tenant_k_id ) . '&studio_preview=1';
 $kiosk_live_u = $node_k_url . '/kiosk.html?tenant=' . rawurlencode( $tenant_k_id );

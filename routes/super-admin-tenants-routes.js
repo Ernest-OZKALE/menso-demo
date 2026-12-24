@@ -2,7 +2,7 @@
 
 /**
  * Menso — Routes Super-Admin Tenants, Leads, Auto-Trials & SMTP.
- * Extrait de server.js (Directive 3 GEMINI.md) sans changement fonctionnel ni sécurité.
+ * Extrait de server.js sans changement fonctionnel ni sécurité.
  */
 
 function registerSuperAdminTenantsRoutes(app, deps = {}) {
@@ -29,7 +29,7 @@ function registerSuperAdminTenantsRoutes(app, deps = {}) {
     getTenantState = () => ({}),
     buildDefaultTrialSettings = () => ({}),
     buildDefaultDemoCatalog = () => [],
-    getPublicBaseUrl = () => 'https://menso.nodecore.dev',
+    getPublicBaseUrl = () => 'https://app.menso.example',
     sendWelcomeTrialEmail = async () => ({ sent: false, reason: '' }),
     getSmtpConfig = () => ({ configured: false, installed: false, host: '', port: 587, user: '', from: '' }),
     createSmtpTransporter = () => null,

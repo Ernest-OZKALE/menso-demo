@@ -57,7 +57,7 @@ test('SaaS checkout rejects XSS payloads and deduplicates double-click via Idemp
     createRateLimiter: () => (_req, _res, next) => next(),
     requireAdminSecret: (_req, _res, next) => next(),
     requireTenantOperator: () => (_req, _res, next) => next(),
-    getPublicBaseUrl: () => 'https://pizza.nodecore.dev',
+    getPublicBaseUrl: () => 'https://pizza.menso.example',
     readSaasLeads: () => [],
     writeSaasLeads: () => {},
     getSmtpConfig: () => ({ configured: false }),

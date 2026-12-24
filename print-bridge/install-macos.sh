@@ -14,7 +14,7 @@ fi
 read -r -p "Adresse IP de votre imprimante thermique 80mm [192.168.1.200] : " PRINTER_IP
 PRINTER_IP="${PRINTER_IP:-192.168.1.200}"
 
-PLIST="$HOME/Library/LaunchAgents/dev.nodecore.menso.printbridge.plist"
+PLIST="$HOME/Library/LaunchAgents/example.menso.printbridge.plist"
 mkdir -p "$HOME/Library/LaunchAgents"
 
 cat <<EOF > "$PLIST"
@@ -22,7 +22,7 @@ cat <<EOF > "$PLIST"
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>Label</key><string>dev.nodecore.menso.printbridge</string>
+  <key>Label</key><string>example.menso.printbridge</string>
   <key>ProgramArguments</key>
   <array>
     <string>$NODE_BIN</string>

@@ -1075,8 +1075,8 @@ function ph_sf_check_theme_update( $transient ) {
         $parsed_n = wp_parse_url( $node_url );
         $host_n   = strtolower( (string) ( $parsed_n['host'] ?? '' ) );
         $scheme_n = strtolower( (string) ( $parsed_n['scheme'] ?? '' ) );
-        if ( 'https' !== $scheme_n || ( 'nodecore.dev' !== $host_n && '.nodecore.dev' !== substr( $host_n, -13 ) ) ) {
-            $node_url = 'https://pizza.nodecore.dev';
+        if ( 'https' !== $scheme_n || ( 'menso.example' !== $host_n && '.menso.example' !== substr( $host_n, -14 ) ) ) {
+            $node_url = 'https://pizza.menso.example';
         }
         $res = wp_remote_get( $node_url . '/downloads/updates.json', array(
             'timeout'   => 8,
@@ -1107,7 +1107,7 @@ function ph_sf_check_theme_update( $transient ) {
         $p_host  = strtolower( (string) ( $p_url['host'] ?? '' ) );
         $p_sch   = strtolower( (string) ( $p_url['scheme'] ?? '' ) );
         $p_hash  = (string) ( $info['sha256'] ?? '' );
-        if ( 'https' !== $p_sch || ( 'nodecore.dev' !== $p_host && '.nodecore.dev' !== substr( $p_host, -13 ) ) || ! preg_match( '/^[a-f0-9]{64}$/i', $p_hash ) ) {
+        if ( 'https' !== $p_sch || ( 'menso.example' !== $p_host && '.menso.example' !== substr( $p_host, -14 ) ) || ! preg_match( '/^[a-f0-9]{64}$/i', $p_hash ) ) {
             return $transient;
         }
         if ( function_exists( 'menso_record_package_hash' ) ) {
@@ -1116,7 +1116,7 @@ function ph_sf_check_theme_update( $transient ) {
         $transient->response[ $slug ] = array(
             'theme'       => $slug,
             'new_version' => (string) $info['version'],
-            'url'         => 'https://pizza.nodecore.dev/',
+            'url'         => 'https://pizza.menso.example/',
             'package'     => $pkg_url,
         );
     } else {

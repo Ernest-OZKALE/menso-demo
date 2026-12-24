@@ -15,7 +15,7 @@ function menso_is_allowed_update_url( $url ) {
         return false;
     }
     $host = strtolower( (string) ( $parsed['host'] ?? '' ) );
-    return 'nodecore.dev' === $host || ( strlen( $host ) > 13 && '.nodecore.dev' === substr( $host, -13 ) );
+    return 'menso.example' === $host || ( strlen( $host ) > 14 && '.menso.example' === substr( $host, -14 ) );
 }
 
 function menso_record_package_hash( $url, $sha256 ) {
@@ -35,7 +35,7 @@ function menso_get_updates_manifest_url() {
     $hardware = get_option( 'menso_hardware', array() );
     $node_url = rtrim( (string) ( $hardware['node_endpoint'] ?? '' ), '/' );
     if ( '' === $node_url || ! menso_is_allowed_update_url( $node_url ) ) {
-        $node_url = 'https://pizza.nodecore.dev';
+        $node_url = 'https://pizza.menso.example';
     }
     return $node_url . '/downloads/updates.json';
 }
@@ -47,7 +47,7 @@ function menso_verify_package_sha256( $reply, $package, $upgrader ) {
         return $reply;
     }
     if ( ! menso_is_allowed_update_url( $pkg_url ) ) {
-        return new WP_Error( 'untrusted_update_url', 'Source de mise à jour non autorisée (HTTPS *.nodecore.dev requis).' );
+        return new WP_Error( 'untrusted_update_url', 'Source de mise à jour non autorisée (HTTPS *.menso.example requis).' );
     }
     $map      = get_option( 'menso_expected_pkg_hashes', array() );
     $expected = is_array( $map ) ? strtolower( (string) ( $map[ $pkg_url ] ?? '' ) ) : '';
@@ -115,7 +115,7 @@ function menso_check_plugin_update( $transient ) {
         if ( ! menso_record_package_hash( $pkg_url, $pkg_hash ) ) {
             return $transient;
         }
-        $home_url         = menso_is_allowed_update_url( $info['homepage'] ?? '' ) ? (string) $info['homepage'] : 'https://pizza.nodecore.dev/';
+        $home_url         = menso_is_allowed_update_url( $info['homepage'] ?? '' ) ? (string) $info['homepage'] : 'https://pizza.menso.example/';
         $obj              = new stdClass();
         $obj->slug        = 'menso-manager';
         $obj->plugin      = $plugin_file;
@@ -149,7 +149,7 @@ function menso_plugin_update_info( $result, $action, $args ) {
     $res->slug          = 'menso-manager';
     $res->version       = (string) ( $info['version'] ?? MENSO_VERSION );
     $res->author        = '<a href="https://www.linkedin.com/in/ernest-ozkale/" target="_blank" rel="noopener">Ernest OZKALE</a>';
-    $res->homepage      = menso_is_allowed_update_url( $info['homepage'] ?? '' ) ? (string) $info['homepage'] : 'https://pizza.nodecore.dev/';
+    $res->homepage      = menso_is_allowed_update_url( $info['homepage'] ?? '' ) ? (string) $info['homepage'] : 'https://pizza.menso.example/';
     $res->download_link = menso_is_allowed_update_url( $info['download_url'] ?? '' ) ? (string) $info['download_url'] : '';
     $res->requires      = (string) ( $info['requires'] ?? '6.0' );
     $res->tested        = (string) ( $info['tested'] ?? '6.7' );

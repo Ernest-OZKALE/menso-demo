@@ -23,17 +23,17 @@ let lastDiscoverAt = 0;
 let lastDiscoverCache = null;
 const DISCOVER_COOLDOWN_MS = 10000;
 const printTimestamps = [];
-const TRUSTED_NODECORE_HOSTS = new Set([
-  'nodecore.dev',
-  'menso.nodecore.dev',
-  'pizza.nodecore.dev',
-  'wp.nodecore.dev',
-  'cockpit.nodecore.dev',
-  'admin-pizza.nodecore.dev',
-  'partenaires.nodecore.dev',
-  'revendeur.nodecore.dev',
-  'pos.nodecore.dev',
-  'kds.nodecore.dev'
+const TRUSTED_MENSO_HOSTS = new Set([
+  'menso.example',
+  'app.menso.example',
+  'pizza.menso.example',
+  'wp.menso.example',
+  'cockpit.menso.example',
+  'admin-pizza.menso.example',
+  'partenaires.menso.example',
+  'revendeur.menso.example',
+  'pos.menso.example',
+  'kds.menso.example'
 ]);
 
 function isAllowedOrigin(origin) {
@@ -42,7 +42,7 @@ function isAllowedOrigin(origin) {
   if (clean === 'null') return false;
   try {
     const u = new URL(clean);
-    if (u.protocol === 'https:' && TRUSTED_NODECORE_HOSTS.has(u.hostname.toLowerCase())) {
+    if (u.protocol === 'https:' && TRUSTED_MENSO_HOSTS.has(u.hostname.toLowerCase())) {
       return true;
     }
   } catch (e) {}

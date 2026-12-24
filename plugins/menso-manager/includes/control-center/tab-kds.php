@@ -5,7 +5,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
-$kds_url = rtrim( (string) ( $ph_hw_opts['node_endpoint'] ?? 'https://pizza.nodecore.dev' ), '/' ) . '/kitchen.kds2.html?tenant=' . rawurlencode( $ph_tid );
+$kds_url = rtrim( (string) ( $ph_hw_opts['node_endpoint'] ?? 'https://pizza.menso.example' ), '/' ) . '/kitchen.kds2.html?tenant=' . rawurlencode( $ph_tid );
 ?>
 <section class="ph-cc-pane <?php echo 'kds' === $active_sub ? 'is-active' : ''; ?>" data-cc-pane="kds">
     <div class="ph-cc-block">

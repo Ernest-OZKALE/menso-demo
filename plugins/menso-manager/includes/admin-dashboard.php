@@ -285,7 +285,7 @@ function menso_render_dashboard_tab( $ajax_nonce, $store_status, $node_url ) {
     <!-- 1. QUE VOULEZ-VOUS FAIRE ? -->
     <?php
     $dash_tid_quick  = sanitize_key( (string) ( $hw_chk['tenant_id'] ?? 'default' ) ) ?: 'default';
-    $paper_menu_link = rtrim( $node_url ?: 'https://pizza.nodecore.dev', '/' ) . '/opening-checklist.html?tab=menu-print&tenant=' . rawurlencode( $dash_tid_quick ) . '&return_url=' . rawurlencode( admin_url( 'admin.php?page=menso' ) );
+    $paper_menu_link = rtrim( $node_url ?: 'https://pizza.menso.example', '/' ) . '/opening-checklist.html?tab=menu-print&tenant=' . rawurlencode( $dash_tid_quick ) . '&return_url=' . rawurlencode( admin_url( 'admin.php?page=menso' ) );
     ?>
     <div style="margin-bottom:18px;">
         <div style="font-size:13px;font-weight:700;color:#57534E;margin-bottom:10px;">Que voulez-vous faire ?</div>

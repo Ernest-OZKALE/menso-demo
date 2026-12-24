@@ -5,7 +5,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
-$pos_url = rtrim( (string) ( $ph_hw_opts['node_endpoint'] ?? 'https://pizza.nodecore.dev' ), '/' ) . '/pos.html?tenant=' . rawurlencode( $ph_tid );
+$pos_url = rtrim( (string) ( $ph_hw_opts['node_endpoint'] ?? 'https://pizza.menso.example' ), '/' ) . '/pos.html?tenant=' . rawurlencode( $ph_tid );
 ?>
 <section class="ph-cc-pane <?php echo 'pos' === $active_sub ? 'is-active' : ''; ?>" data-cc-pane="pos">
     <div class="ph-cc-block">

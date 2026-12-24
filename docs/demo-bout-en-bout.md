@@ -58,7 +58,7 @@ Une fois le serveur lancé sur `http://localhost:3000`, ouvrir les écrans suiva
 - **Isolation multi-tenant (RLS applicatif), protection locale par IP/appairage et zéro-trust** (`tests/security-hardening-v12.test.js`, `tests/zero-trust-security.test.js`).
 - **Hygiène CSP stricte (0 script inline sur 13 pages HTML)** (`tests/security-exploits/tour4-csp-and-prod-env.test.js`).
 
-### Non prouvé / volontairement hors périmètre (Scénario C)
+### Non prouvé / volontairement hors périmètre
 - **Paiements réels Stripe / TPE bancaires** : désactivés en démonstration.
 - **Certification fiscale NF525** : non certifié ; la clôture Z est une démonstration d'architecture technique, pas une caisse fiscale agréée.
 - **Déploiement WordPress/WooCommerce multi-boutiques en production** : le code de l'extension et du thème est inclus et vérifié syntaxiquement, mais nécessite une instance WordPress locale pour être activé.

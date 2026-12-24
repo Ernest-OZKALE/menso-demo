@@ -198,7 +198,7 @@ test('SaaS Hybrid Catalog 14 Packs & Print Bridge ESC/POS — merges new packs &
     order_id: 1042,
     buzzer_number: '18',
     total: 22.9,
-    track_url: 'https://pizza.nodecore.dev/track.html?order=1042',
+    track_url: 'https://pizza.menso.example/track.html?order=1042',
     google_review_url: 'https://g.page/r/CMenso/review',
     items: [{ qty: 1, name: 'Margherita', total: 12.9 }]
   });

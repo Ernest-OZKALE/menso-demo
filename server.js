@@ -62,13 +62,13 @@ function getPublicBaseUrl(req) {
   const rawProto = String(req?.headers?.['x-forwarded-proto'] || req?.protocol || 'https').split(',')[0].trim().toLowerCase();
   const proto = rawProto === 'http' ? 'http' : 'https';
   const rawHost = String(req?.headers?.['x-forwarded-host'] || req?.get?.('host') || '').split(',')[0].trim();
-  if (/^([a-z0-9-]+\.)*nodecore\.dev(:\d+)?$/i.test(rawHost)) {
+  if (/^([a-z0-9-]+\.)*menso\.example(:\d+)?$/i.test(rawHost)) {
     return `${proto}://${rawHost}`;
   }
   if (/^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(rawHost)) {
     return `${proto}://${rawHost}`;
   }
-  return 'https://menso.nodecore.dev';
+  return 'https://app.menso.example';
 }
 
 async function sendWelcomeTrialEmail({ tenant, lead, baseUrl }) {
@@ -182,7 +182,7 @@ try {
       console.warn('[WebPush] Clés VAPID générées en mémoire:', envErr.message);
     }
   }
-  webpush.setVapidDetails('mailto:contact@nodecore.dev', VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
+  webpush.setVapidDetails('mailto:contact@menso.example', VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
 } catch (e) {
   console.warn('[WebPush] Module web-push non installé.');
 }
@@ -194,7 +194,7 @@ const io = new Server(server, {
   cors: {
     origin: (origin, cb) => {
       if (!origin) return cb(null, true);
-      if (/^https:\/\/[a-z0-9-]+\.nodecore\.dev$/i.test(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin)) {
+      if (/^https:\/\/[a-z0-9-]+\.menso\.example$/i.test(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin)) {
         return cb(null, true);
       }
       try {
@@ -351,9 +351,9 @@ const STRICT_SCRIPT_CSP_PATHS = new Set([
   '/kitchen.kds2', '/kitchen.kds2.html'
 ]);
 const STRICT_SCRIPT_CSP_HOSTS = new Set([
-  'cockpit.nodecore.dev', 'admin-pizza.nodecore.dev',
-  'partenaires.nodecore.dev', 'revendeur.nodecore.dev',
-  'guides-pizza.nodecore.dev'
+  'cockpit.menso.example', 'admin-pizza.menso.example',
+  'partenaires.menso.example', 'revendeur.menso.example',
+  'guides-pizza.menso.example'
 ]);
 function isStrictScriptCspRequest(_req) {
   return true;
@@ -361,7 +361,7 @@ function isStrictScriptCspRequest(_req) {
 function buildCspHeader(req) {
   const scriptSrc = "script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://js.stripe.com https://cdn.socket.io;";
   const isKioskPreview = req && (req.path === '/kiosk.html' || req.path === '/kiosk') && String(req.query?.studio_preview || '') === '1';
-  const frameAncestors = isKioskPreview ? "frame-ancestors 'self' https://*.nodecore.dev;" : "frame-ancestors 'self';";
+  const frameAncestors = isKioskPreview ? "frame-ancestors 'self' https://*.menso.example;" : "frame-ancestors 'self';";
   return `default-src 'self' https: data: blob:; ${scriptSrc} worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https: wss: ws: http://127.0.0.1:9100 http://localhost:9100; object-src 'none'; base-uri 'self'; ${frameAncestors}`;
 }
 
@@ -560,12 +560,12 @@ function normalizeTenantRecord(t, isDefault = false) {
     custom_domain: String(t?.custom_domain || '').trim().replace(/^https?:\/\//i, '').replace(/\/+$/, ''),
     created_at: t?.created_at || nowIso,
     last_seen_at: t?.last_seen_at || nowIso,
-    wp_url: String(t?.wp_url || (isDefault ? (process.env.WC_URL || 'https://wp.nodecore.dev') : '')).replace(/\/+$/, ''),
+    wp_url: String(t?.wp_url || (isDefault ? (process.env.WC_URL || 'https://wp.menso.example') : '')).replace(/\/+$/, ''),
     wc_key: t?.wc_key !== undefined && String(t.wc_key).trim() !== '' ? String(t.wc_key).trim() : (isDefault ? (process.env.WC_KEY || '') : ''),
     wc_secret: t?.wc_secret !== undefined && String(t.wc_secret).trim() !== '' ? String(t.wc_secret).trim() : (isDefault ? (process.env.WC_SECRET || '') : ''),
     allowed_origins: Array.isArray(t?.allowed_origins)
       ? t.allowed_origins
-      : (isDefault ? ['https://wp.nodecore.dev', 'https://pizza.nodecore.dev'] : [])
+      : (isDefault ? ['https://wp.menso.example', 'https://pizza.menso.example'] : [])
   };
 }
 
@@ -907,7 +907,7 @@ app.use('/api', (req, res, next) => {
       try { configuredOrigins.push(new URL(tenant.wp_url).origin); } catch (e) {}
     }
     const allowed = configuredOrigins.some((o) => o === '*' || o === origin)
-      || /^https:\/\/[a-z0-9-]+\.nodecore\.dev$/i.test(origin);
+      || /^https:\/\/[a-z0-9-]+\.menso\.example$/i.test(origin);
     if (allowed) {
       res.setHeader('Access-Control-Allow-Origin', origin);
       res.setHeader('Vary', 'Origin');
@@ -957,13 +957,13 @@ const sendPublic = (res, file) => res.sendFile(file, { root: PUBLIC_DIR });
 
 app.get('/', (req, res) => {
   const host = String(req.headers.host || '').split(':')[0].toLowerCase();
-  if (host === 'cockpit.nodecore.dev' || host === 'admin-pizza.nodecore.dev') {
+  if (host === 'cockpit.menso.example' || host === 'admin-pizza.menso.example') {
     return sendPublic(res, 'super-admin.html');
   }
-  if (host === 'partenaires.nodecore.dev' || host === 'revendeur.nodecore.dev') {
+  if (host === 'partenaires.menso.example' || host === 'revendeur.menso.example') {
     return sendPublic(res, 'reseller.html');
   }
-  if (host === 'guides-pizza.nodecore.dev') {
+  if (host === 'guides-pizza.menso.example') {
     return sendPublic(res, 'guides.html');
   }
   return sendPublic(res, 'landing.html');
@@ -1115,17 +1115,17 @@ app.get(['/driver', '/driver.html'], (req, res) => sendPublic(res, 'driver.html'
 app.get(['/opening-checklist', '/opening-checklist.html'], (req, res) => sendPublic(res, 'opening-checklist.html'));
 app.get(['/formation', '/formation.html'], (req, res) => sendPublic(res, 'formation.html'));
 
-// Routage intelligent par sous-domaine Cloudflare 1-niveau (SSL gratuit *.nodecore.dev)
+// Routage intelligent par sous-domaine Cloudflare 1-niveau (SSL gratuit *.menso.example)
 app.use((req, res, next) => {
   if (req.method !== 'GET' || req.path !== '/') return next();
   const host = String(req.headers.host || '').split(':')[0].toLowerCase();
-  if (host === 'cockpit.nodecore.dev' || host === 'admin-pizza.nodecore.dev') {
+  if (host === 'cockpit.menso.example' || host === 'admin-pizza.menso.example') {
     return res.sendFile(path.join(__dirname, 'public', 'super-admin.html'));
   }
-  if (host === 'partenaires.nodecore.dev' || host === 'revendeur.nodecore.dev') {
+  if (host === 'partenaires.menso.example' || host === 'revendeur.menso.example') {
     return res.sendFile(path.join(__dirname, 'public', 'reseller.html'));
   }
-  if (host === 'guides-pizza.nodecore.dev') {
+  if (host === 'guides-pizza.menso.example') {
     return res.sendFile(path.join(__dirname, 'public', 'guides.html'));
   }
   return next();
@@ -1182,7 +1182,7 @@ function isOriginSafeForCookieMutation(req) {
     const reqHost = String(req.headers?.host || '').split(':')[0].toLowerCase();
     const h = u.hostname.toLowerCase();
     if (reqHost && h === reqHost) return true;
-    if (/^([a-z0-9-]+\.)*nodecore\.dev$/.test(h)) return true;
+    if (/^([a-z0-9-]+\.)*menso\.example$/.test(h)) return true;
     if (h === 'localhost' || h === '127.0.0.1') return true;
     return false;
   } catch (e) {

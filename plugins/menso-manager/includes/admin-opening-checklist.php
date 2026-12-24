@@ -14,7 +14,7 @@ function menso_render_opening_checklist_tab( $node_url, $hardware ) {
     $license_key = (string) ( $hardware['license_key'] ?? '' );
     $base_node   = rtrim( (string) $node_url, '/' );
     if ( '' === $base_node ) {
-        $base_node = 'https://pizza.nodecore.dev';
+        $base_node = 'https://pizza.menso.example';
     }
 
     $pair_code = '';
