@@ -5,6 +5,7 @@
   let tenantsCache = [];
   let blueprintsCache = [];
   let currentFilter = 'all';
+  let editingTenantId = '';
 
   const fmtEur = (n) => Number(n || 0).toFixed(2).replace('.', ',') + ' €';
   const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -154,8 +155,10 @@
             <div class="inline-flex items-center gap-1.5 flex-wrap justify-end">
               <button type="button" data-res-onboard="${esc(t.tenant_id)}" class="px-2.5 py-1 rounded-lg btn-outline text-xs cursor-pointer" title="Copier le message d'accès client">Kit</button>
               <button type="button" data-res-extend="${esc(t.tenant_id)}" class="px-2.5 py-1 rounded-lg btn-outline text-xs cursor-pointer">+30j</button>
+              <button type="button" data-res-edit="${esc(t.tenant_id)}" class="px-2.5 py-1 rounded-lg btn-outline text-xs cursor-pointer">Modifier</button>
               <button type="button" data-res-toggle-status="${esc(t.tenant_id)}" data-res-next-status="${isSuspended ? 'active' : 'suspended'}" class="px-2.5 py-1 rounded-lg btn-outline text-xs cursor-pointer">${isSuspended ? 'Réactiver' : 'Suspendre'}</button>
-              <button type="button" data-res-regen="${esc(t.tenant_id)}" class="px-2.5 py-1 rounded-lg btn-outline text-xs cursor-pointer">Clé</button>
+              <button type="button" data-res-regen="${esc(t.tenant_id)}" class="px-2.5 py-1 rounded-lg btn-outline text-xs cursor-pointer">Nouvelle clé</button>
+              <button type="button" data-res-delete="${esc(t.tenant_id)}" class="px-2.5 py-1 rounded-lg btn-outline text-xs cursor-pointer">Supprimer</button>
             </div>
           </td>
         </tr>
@@ -287,8 +290,25 @@
     showAuthView();
   };
 
-  window.openCreateTenantModal = function () {
+  // Même fenêtre pour créer (sans argument) et modifier (avec la licence)
+  window.openCreateTenantModal = function (t) {
+    editingTenantId = t ? t.tenant_id : '';
     document.getElementById('create-tenant-form').reset();
+    document.getElementById('ct-title').textContent = t ? 'Modifier la licence' : 'Créer une licence client';
+    document.getElementById('ct-submit-btn').textContent = t ? 'Enregistrer' : 'Générer la licence';
+    document.querySelector('#ct-mode [value="trial"]').textContent = t ? 'Essai gratuit' : 'Essai gratuit 14 jours';
+    document.querySelector('#ct-mode [value="pro"]').textContent = t ? 'Licence active' : 'Licence active (12 mois)';
+    document.getElementById('ct-expires-field').classList.toggle('hidden', !t);
+    document.getElementById('ct-blueprint-field').classList.toggle('hidden', Boolean(t));
+    if (t) {
+      document.getElementById('ct-name').value = t.name || '';
+      document.getElementById('ct-contact').value = t.contact_name || '';
+      document.getElementById('ct-email').value = t.contact_email || '';
+      document.getElementById('ct-mode').value = t.plan;
+      document.getElementById('ct-wp-url').value = t.wp_url || '';
+      document.getElementById('ct-expires').value = t.expires_at || '';
+      document.getElementById('ct-notes').value = t.notes || '';
+    }
     document.getElementById('create-tenant-form').classList.remove('hidden');
     document.getElementById('ct-result').classList.add('hidden');
     document.getElementById('ct-error').classList.add('hidden');
@@ -304,20 +324,30 @@
     const btn = document.getElementById('ct-submit-btn');
     errBox.classList.add('hidden');
     btn.disabled = true;
-    btn.textContent = 'Génération...';
+    btn.textContent = editingTenantId ? 'Enregistrement...' : 'Génération...';
     try {
-      const res = await apiReseller('/api/reseller/tenants', {
-        method: 'POST',
+      const res = await apiReseller('/api/reseller/tenants' + (editingTenantId ? '/' + encodeURIComponent(editingTenantId) : ''), {
+        method: editingTenantId ? 'PATCH' : 'POST',
         body: JSON.stringify({
           name: document.getElementById('ct-name').value.trim(),
           contact_name: document.getElementById('ct-contact').value.trim(),
           contact_email: document.getElementById('ct-email').value.trim(),
           mode: document.getElementById('ct-mode').value,
+          ...(editingTenantId && {
+            plan: document.getElementById('ct-mode').value,
+            expires_at: document.getElementById('ct-expires').value
+          }),
           wp_url: document.getElementById('ct-wp-url').value.trim(),
           blueprint_id: document.getElementById('ct-blueprint')?.value || '',
           notes: document.getElementById('ct-notes').value.trim()
         })
       });
+      if (editingTenantId) {
+        window.closeCreateTenantModal();
+        await loadPortalData();
+        showToast('Licence mise à jour, valable jusqu\'au ' + res.tenant.expires_at.split('-').reverse().join('/'));
+        return;
+      }
       document.getElementById('ct-res-key').textContent = res.tenant.license_key;
       document.getElementById('ct-res-tid').textContent = res.tenant.tenant_id;
       document.getElementById('create-tenant-form').classList.add('hidden');
@@ -329,7 +359,7 @@
       errBox.classList.remove('hidden');
     } finally {
       btn.disabled = false;
-      btn.textContent = 'Générer la licence';
+      btn.textContent = editingTenantId ? 'Enregistrer' : 'Générer la licence';
     }
   };
 
@@ -349,6 +379,18 @@
   window.confirmRegenKey = function (tid) {
     if (!window.confirm('Régénérer la clé de licence de cet établissement ? L\'ancienne clé cessera de fonctionner dans WordPress.')) return;
     window.patchResTenant(tid, { regenerate_key: true });
+  };
+
+  window.confirmDeleteTenant = async function (tid) {
+    const t = tenantsCache.find((x) => x.tenant_id === tid);
+    if (!t || !window.confirm('Supprimer définitivement la licence de « ' + t.name + ' » ? Ses écrans et son site ne marcheront plus. Pour un arrêt temporaire, utilisez plutôt « Suspendre ».')) return;
+    try {
+      await apiReseller('/api/reseller/tenants/' + encodeURIComponent(tid), { method: 'DELETE' });
+      await loadPortalData();
+      showToast('Licence supprimée');
+    } catch (e) {
+      showToast(e.message, true);
+    }
   };
 
   window.openPasswordModal = function () {
@@ -520,6 +562,17 @@
     const regBtn = e.target.closest('[data-res-regen]');
     if (regBtn) {
       window.confirmRegenKey(regBtn.dataset.resRegen);
+      return;
+    }
+    const editBtn = e.target.closest('[data-res-edit]');
+    if (editBtn) {
+      const t = tenantsCache.find((x) => x.tenant_id === editBtn.dataset.resEdit);
+      if (t) window.openCreateTenantModal(t);
+      return;
+    }
+    const delBtn = e.target.closest('[data-res-delete]');
+    if (delBtn) {
+      window.confirmDeleteTenant(delBtn.dataset.resDelete);
       return;
     }
     const obBtn = e.target.closest('[data-res-onboard]');

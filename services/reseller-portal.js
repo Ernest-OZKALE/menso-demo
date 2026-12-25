@@ -397,6 +397,8 @@ function updateTenantForReseller(reseller, tenantId, patch, helpers) {
   if (patch.mrr_eur !== undefined) {
     const rawMrr = Number(patch.mrr_eur);
     next.mrr_eur = Number.isFinite(rawMrr) ? Math.max(0, Math.min(2000, rawMrr)) : next.mrr_eur;
+  } else if (current.plan === 'trial' && next.plan === 'pro' && !Number(next.mrr_eur)) {
+    next.mrr_eur = 89; // même tarif par défaut qu'à la création
   }
   if (patch.regenerate_key === true) {
     let newKey = helpers.generateLicenseKey();
@@ -411,6 +413,29 @@ function updateTenantForReseller(reseller, tenantId, patch, helpers) {
   tenants[idx] = helpers.normalizeTenantRecord(next);
   helpers.writeTenants(tenants);
   return tenants[idx];
+}
+
+function deleteTenantForReseller(reseller, tenantId, helpers) {
+  const tenants = helpers.readTenants();
+  const current = tenants.find((t) => t.tenant_id === String(tenantId || ''));
+  if (!current) {
+    const err = new Error('Établissement introuvable.');
+    err.statusCode = 404;
+    throw err;
+  }
+  if (String(current.reseller_id || '') !== String(reseller.id)) {
+    const err = new Error('Accès refusé : cet établissement n\'appartient pas à votre portefeuille revendeur.');
+    err.statusCode = 403;
+    throw err;
+  }
+  // Supprimer la licence n'arrête pas les prélèvements Stripe
+  if (current.stripe_subscription_id) {
+    const err = new Error('Un abonnement Stripe est lié à cette licence. Contactez l\'administration pour l\'arrêter avant de la supprimer.');
+    err.statusCode = 409;
+    throw err;
+  }
+  helpers.writeTenants(tenants.filter((t) => t !== current));
+  return current;
 }
 
 function computeTenantHealth(tenant) {
@@ -521,6 +546,7 @@ module.exports = {
   listOwnedTenants,
   createTenantForReseller,
   updateTenantForReseller,
+  deleteTenantForReseller,
   listBlueprintsForReseller,
   saveBlueprintFromTenant,
   deleteBlueprintForReseller,

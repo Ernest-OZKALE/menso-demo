@@ -28,6 +28,8 @@ function registerResellerRoutes(app, deps) {
     generateLicenseKey,
     readSaasLeads,
     writeSaasLeads,
+    emitToTenant,
+    tenantStates,
     getSmtpConfig,
     createSmtpTransporter
   } = deps;
@@ -159,6 +161,17 @@ function registerResellerRoutes(app, deps) {
         },
         stats
       });
+    } catch (err) {
+      res.status(err.statusCode || 400).json({ error: err.message });
+    }
+  });
+
+  app.delete('/api/reseller/tenants/:tenantId', requireResellerAuth, (req, res) => {
+    try {
+      const deleted = resellerPortal.deleteTenantForReseller(req.reseller, req.params.tenantId, { readTenants, writeTenants });
+      delete tenantStates[deleted.tenant_id];
+      emitToTenant(deleted.tenant_id, 'license_blocked', { reason: 'deleted', message: 'Licence supprimée par votre revendeur.' });
+      res.json({ success: true, deleted: deleted.tenant_id });
     } catch (err) {
       res.status(err.statusCode || 400).json({ error: err.message });
     }

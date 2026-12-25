@@ -369,7 +369,7 @@
   <div id="modal-create-tenant" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
     <div class="w-full max-w-lg bg-white border warm-border rounded-2xl p-6 sm:p-7 shadow-[0_24px_60px_rgba(28,25,23,0.18)] space-y-5 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between gap-3 border-b warm-border pb-3.5">
-        <h2 class="font-display text-xl text-[#1C1917]">Créer une licence client</h2>
+        <h2 id="ct-title" class="font-display text-xl text-[#1C1917]">Créer une licence client</h2>
         <button type="button" data-res-action="close-create-modal" class="w-8 h-8 rounded-lg hover:bg-[#F4F4F5] flex items-center justify-center text-[#57534E] cursor-pointer" aria-label="Fermer">&times;</button>
       </div>
 
@@ -404,7 +404,12 @@
           </div>
         </div>
 
-        <div>
+        <div id="ct-expires-field" class="hidden">
+          <label for="ct-expires" class="block text-xs font-medium text-[#44403C] mb-1.5">Date de fin (12 mois de plus au maximum)</label>
+          <input id="ct-expires" type="date" class="w-full px-3.5 py-2.5 rounded-xl border warm-border bg-[#F7F7F8] focus:bg-white focus:border-[#1C1917] text-sm outline-none transition-colors">
+        </div>
+
+        <div id="ct-blueprint-field">
           <label for="ct-blueprint" class="block text-xs font-medium text-[#44403C] mb-1.5">Cloner un modèle prêt-à-déployer (optionnel)</label>
           <select id="ct-blueprint" class="w-full px-3.5 py-2.5 rounded-xl border warm-border bg-[#F7F7F8] text-sm outline-none">
             <option value="">Configuration par défaut</option>
@@ -480,6 +485,6 @@
   <!-- TOAST -->
   <div id="res-toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-[#1C1917] text-white text-xs font-medium shadow-lg toast-enter"></div>
 
-  <script src="/assets/js/reseller-app.js?v=1106"></script>
+  <script src="/assets/js/reseller-app.js?v=1107"></script>
 </body>
 </html>

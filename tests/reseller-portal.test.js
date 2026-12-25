@@ -137,6 +137,19 @@ test('Reseller Portal: auth, token tampering, suspension revocation, strict isol
     assert.equal(statsA.total_mrr_ht, 89);
     assert.equal(statsA.estimated_commission_ht, 22.25);
 
+    // Suppression : jamais la licence d'un autre, jamais avec un abonnement Stripe actif
+    for (const tid of [tB1.tenant_id, 'default']) {
+      assert.throws(() => resellerPortal.deleteTenantForReseller(verifiedA, tid, helpers), (err) => err.statusCode === 403);
+    }
+    const withStripe = helpers.readTenants().map((t) => (t.tenant_id === tA2.tenant_id ? { ...t, stripe_subscription_id: 'sub_test' } : t));
+    assert.throws(
+      () => resellerPortal.deleteTenantForReseller(verifiedA, tA2.tenant_id, { ...helpers, readTenants: () => withStripe }),
+      (err) => err.statusCode === 409
+    );
+    assert.equal(helpers.readTenants().length, 4);
+    resellerPortal.deleteTenantForReseller(verifiedA, tA2.tenant_id, helpers);
+    assert.deepEqual(helpers.readTenants().map((t) => t.tenant_id).sort(), ['default', tA1.tenant_id, tB1.tenant_id].sort());
+
     // 6. Suspending Reseller A immediately invalidates their existing token
     resellerPortal.updateResellerAccount(verifiedA.id, { status: 'suspended' });
     assert.equal(resellerPortal.verifyResellerToken(authA.token), null, 'Suspended reseller token must be rejected immediately');
