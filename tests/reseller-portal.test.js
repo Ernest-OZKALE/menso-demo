@@ -38,7 +38,7 @@ function makeTenantHelpers() {
     }),
     generateAutoTenantId: (name, existing) => {
       let id = String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + (counter++);
-      while (existing.has(id)) id += 'x';
+      while (existing.some((t) => t.tenant_id === id)) id += 'x';
       return id;
     },
     generateLicenseKey: () => `PH-TEST-${String(1000 + counter++).slice(-4)}`

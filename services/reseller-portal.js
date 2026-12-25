@@ -309,8 +309,7 @@ function createTenantForReseller(reseller, input, helpers) {
   const notes = String(input.notes || '').trim().slice(0, 500);
   const mode = String(input.mode || input.plan || 'trial').toLowerCase() === 'pro' ? 'pro' : 'trial';
 
-  const existingIds = new Set(tenants.map((t) => t.tenant_id));
-  const tenantId = helpers.generateAutoTenantId(name, existingIds);
+  const tenantId = helpers.generateAutoTenantId(name, tenants);
   let licenseKey = helpers.generateLicenseKey();
   while (tenants.some((t) => t.license_key === licenseKey)) {
     licenseKey = helpers.generateLicenseKey();
