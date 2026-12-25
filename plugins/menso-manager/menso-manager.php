@@ -926,7 +926,7 @@ function menso_render_admin_page() {
                     <?php if ( ! empty( $branding['logo_url'] ) ) : ?>
                         <img src="<?php echo esc_url( $branding['logo_url'] ); ?>" alt="" style="width:100%;height:100%;object-fit:cover;">
                     <?php else : ?>
-                        PH
+                        M
                     <?php endif; ?>
                 </div>
                 <div style="min-width:0;">

@@ -205,8 +205,8 @@
         if (cleanFallback && cleanFallback !== 'NC' && cleanFallback !== 'PH') {
             return cleanFallback.slice(0, 3);
         }
-        const words = String(name || 'PH').trim().split(/\s+/).filter(Boolean).slice(0, 2);
-        return words.map(w => (w[0] ? w[0].toUpperCase() : '')).join('') || 'PH';
+        const words = String(name || 'M').trim().split(/\s+/).filter(Boolean).slice(0, 2);
+        return words.map(w => (w[0] ? w[0].toUpperCase() : '')).join('') || 'M';
     }
 
     function ensureGoogleFonts(headingFont, bodyFont) {

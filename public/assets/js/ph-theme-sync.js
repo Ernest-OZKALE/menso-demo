@@ -84,7 +84,7 @@
                     }
                 });
             } else if (cfg.brandName) {
-                const initials = cfg.brandName.trim().split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0] || '').join('').toUpperCase() || 'PH';
+                const initials = cfg.brandName.trim().split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0] || '').join('').toUpperCase() || 'M';
                 document.querySelectorAll('[data-wl-logo]').forEach((el) => {
                     if (el.tagName !== 'IMG') el.textContent = initials;
                 });

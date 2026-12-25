@@ -26,7 +26,7 @@ function menso_compute_brand_initials( $brand_name ) {
             $initials .= strtoupper( mb_substr( $w, 0, 1 ) );
         }
     }
-    return '' !== $initials ? $initials : 'PH';
+    return '' !== $initials ? $initials : 'M';
 }
 
 function menso_sync_branding_and_save( $branding ) {
