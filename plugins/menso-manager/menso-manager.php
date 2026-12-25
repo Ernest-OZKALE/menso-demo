@@ -926,7 +926,7 @@ function menso_render_admin_page() {
                     <?php if ( ! empty( $branding['logo_url'] ) ) : ?>
                         <img src="<?php echo esc_url( $branding['logo_url'] ); ?>" alt="" style="width:100%;height:100%;object-fit:cover;">
                     <?php else : ?>
-                        M
+                        <svg width="22" height="17" viewBox="4 10 56 44" fill="currentColor" aria-hidden="true"><path d="M4 54V22a12 12 0 0 1 12-12h32a12 12 0 0 1 12 12v32H48V28a5 5 0 0 0-10 0v26H26V28a5 5 0 0 0-10 0v26z"/></svg>
                     <?php endif; ?>
                 </div>
                 <div style="min-width:0;">
