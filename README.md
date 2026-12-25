@@ -2,6 +2,8 @@
 
 Un logiciel de restauration que j'ai développé pour relier la prise de commande, la caisse, la cuisine et les écrans muraux sur une seule carte.
 
+**[Essayer la démo en ligne](https://menso.nodecore.dev/demo)** : passez une commande sur la borne, faites-la avancer en cuisine et voyez son numéro s'afficher au retrait. Une minute, sans compte.
+
 > Projet personnel et portfolio : toutes les données affichées sont fictives (catalogue *Slice Up* en euros), les paiements et e-mails sont désactivés en démo, et le logiciel n'est pas certifié NF525.
 
 ![Borne de commande tactile Menso avec le catalogue fictif Slice Up](docs/screenshots/01-borne-commande.png)
@@ -68,6 +70,20 @@ Le dépôt inclut aussi une page de présentation locale qui explique le projet,
 
 Le schéma complet et les choix techniques sont détaillés dans [docs/architecture.md](docs/architecture.md) et [docs/decisions-et-limites.md](docs/decisions-et-limites.md).
 
+## Comment ça tourne en ligne
+
+J'héberge et j'exploite la démo moi-même.
+
+| Sujet | Mise en œuvre |
+|---|---|
+| **Hébergement** | Serveur Linux que j'administre, publié par un tunnel Cloudflare |
+| **Démo isolée** | Chaque visiteur reçoit son propre restaurant fictif, effacé au bout d'une heure |
+| **Sauvegarde** | Copie chiffrée chaque nuit vers deux destinations, restauration testée le 25 décembre 2026 |
+| **Mise en ligne** | Un script contrôle les fichiers en place, sauvegarde le code et la base, installe, puis vérifie que la démo répond |
+| **Retour arrière** | Automatique si la vérification échoue, testé sur une installation d'essai avec une version qui ne démarre pas |
+
+La version en ligne est plus récente que ce dépôt : la démo isolée par visiteur et le script de mise en ligne n'y sont pas encore.
+
 ## Limites actuelles
 
 Je préfère être clair sur ce que ce projet est — et n'est pas :
@@ -78,7 +94,7 @@ Je préfère être clair sur ce que ce projet est — et n'est pas :
 
 ## Lancer la démo en local
 
-Prérequis : **Node.js 20+**. PHP 8.2+ et WordPress sont optionnels (uniquement si vous voulez tester l'extension et le thème dans un WordPress local).
+Prérequis : **Node.js 22.13 ou plus récent**. PHP 8.2+ et WordPress sont optionnels (uniquement si vous voulez tester l'extension et le thème dans un WordPress local).
 
 ```bash
 npm install
@@ -98,4 +114,4 @@ Une fois le serveur lancé, ouvrez `http://localhost:3000/` (accueil), `/kiosk.h
 - [SECURITY.md](SECURITY.md) et [CHANGELOG.md](CHANGELOG.md)
 
 Distribué sous licence **GNU GPL v2 ou ultérieure** ([LICENSE](LICENSE)).  
-Réalisé par **Ernest OZKALE**.
+Réalisé par **Ernest OZKALE**, technicien systèmes et réseaux en Île-de-France, à la recherche d'un poste en support N2, exploitation ou administration systèmes : [ernestozkale.fr](https://ernestozkale.fr/).

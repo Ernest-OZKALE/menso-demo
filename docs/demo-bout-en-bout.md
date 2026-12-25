@@ -7,7 +7,7 @@ Ce document décrit le parcours complet reproductible en local (données fictive
 ## 1. Prérequis et lancement local
 
 ```bash
-# 1. Installer les dépendances Node.js (Node 20 ou 22 recommandé)
+# 1. Installer les dépendances Node.js (Node 22.13 ou plus récent)
 npm install
 
 # 2. Copier la configuration d'exemple (mode démo, Stripe et SMTP désactivés)
