@@ -77,12 +77,12 @@ J'héberge et j'exploite la démo moi-même.
 | Sujet | Mise en œuvre |
 |---|---|
 | **Hébergement** | Serveur Linux que j'administre, publié par un tunnel Cloudflare |
-| **Démo isolée** | Chaque visiteur reçoit son propre restaurant fictif, effacé au bout d'une heure |
+| **Démo sans serveur** | Les vrais écrans tournent dans le navigateur du visiteur, avec un serveur simulé : aucune commande n'est envoyée au serveur |
 | **Sauvegarde** | Copie chiffrée chaque nuit vers deux destinations, restauration testée le 25 décembre 2026 |
 | **Mise en ligne** | Un script contrôle les fichiers en place, sauvegarde le code et la base, installe, puis vérifie que la démo répond |
 | **Retour arrière** | Automatique si la vérification échoue, testé sur une installation d'essai avec une version qui ne démarre pas |
 
-La version en ligne est plus récente que ce dépôt : la démo isolée par visiteur et le script de mise en ligne n'y sont pas encore.
+La version en ligne est plus récente que ce dépôt : la démo dans le navigateur et le script de mise en ligne n'y sont pas encore.
 
 ## Limites actuelles
 
